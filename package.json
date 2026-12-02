@@ -1,0 +1,70 @@
+{
+  "name": "rn-security-check",
+  "version": "0.1.0",
+  "description": "AST-powered security auditor & auto-fixer for React Native, Expo, and React.js projects — detects insecure storage, WebView flaws, exposed client secrets, Android/iOS manifest risks, and XSS sinks.",
+  "keywords": [
+    "react-native",
+    "expo",
+    "react",
+    "security",
+    "audit",
+    "static-analysis",
+    "ast",
+    "sarif",
+    "cli",
+    "owasp-mobile"
+  ],
+  "license": "MIT",
+  "author": "rezasalehidev <rezasalehidev@gmail.com>",
+  "homepage": "https://github.com/rezasalehidev/rn-security-check#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rezasalehidev/rn-security-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rezasalehidev/rn-security-check/issues"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "rn-security-check": "./dist/cli.cjs",
+    "rnsec": "./dist/cli.cjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "pnpm run clean && pnpm run typecheck && pnpm run test && pnpm run build"
+  },
+  "dependencies": {
+    "typescript": "^5.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "vitest": "^2.1.8"
+  }
+}
